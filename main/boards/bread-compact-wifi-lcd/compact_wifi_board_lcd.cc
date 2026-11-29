@@ -7,6 +7,12 @@
 #include "config.h"
 #include "mcp_server.h"
 #include "lamp_controller.h"
+#include "servo_controller.h"
+
+// Son of Boss: head servo signal pin
+#ifndef SERVO_GPIO
+#define SERVO_GPIO GPIO_NUM_17
+#endif
 #include "led/single_led.h"
 
 #include <esp_log.h>
@@ -136,6 +142,7 @@ private:
     // 物联网初始化，添加对 AI 可见设备
     void InitializeTools() {
         static LampController lamp(LAMP_GPIO);
+        static ServoController head(SERVO_GPIO);
     }
 
 public:
